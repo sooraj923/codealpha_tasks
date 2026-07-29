@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Sheet — Image Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-mark">◐</span>
+      <div class="brand-text">
+        <h1>Contact Sheet</h1>
+        <p>A gallery, developed frame by frame</p>
+      </div>
+    </div>
+    <p class="roll-meta"><span id="visibleCount">12</span> / <span id="totalCount">12</span> frames on this roll</p>
+  </div>
+
+  <nav class="filters" aria-label="Filter by category">
+    <button class="filter-btn is-active" data-filter="all">All<span class="count" data-count-for="all"></span></button>
+    <button class="filter-btn" data-filter="nature">Nature<span class="count" data-count-for="nature"></span></button>
+    <button class="filter-btn" data-filter="urban">Urban<span class="count" data-count-for="urban"></span></button>
+    <button class="filter-btn" data-filter="portrait">Portrait<span class="count" data-count-for="portrait"></span></button>
+    <button class="filter-btn" data-filter="travel">Travel<span class="count" data-count-for="travel"></span></button>
+  </nav>
+</header>
+
+<main>
+  <section class="gallery" id="gallery" aria-live="polite">
+    <!-- Frames injected by script.js -->
+  </section>
+
+  <p class="empty-state" id="emptyState" hidden>No frames in this category yet.</p>
+</main>
+
+<footer class="site-footer">
+  <p>Shot, scanned, and sequenced for the web. Click any frame to open the light table.</p>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+
+  <div class="lightbox-shell">
+    <header class="lightbox-head">
+      <span class="lightbox-frame-id" id="lightboxFrameId">F-000</span>
+      <span class="lightbox-progress" id="lightboxProgress">01 / 12</span>
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close viewer">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 4L20 20M20 4L4 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+
+    <div class="lightbox-stage">
+      <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous image">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 4L7 12L15 20" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <div class="lightbox-image-wrap">
+        <img id="lightboxImage" src="" alt="">
+      </div>
+
+      <button class="lightbox-nav next" id="lightboxNext" aria-label="Next image">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 4L17 12L9 20" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <footer class="lightbox-caption">
+      <div>
+        <p class="cap-title" id="lightboxTitle">Title</p>
+        <p class="cap-meta" id="lightboxMeta">Category — Location</p>
+      </div>
+      <div class="lightbox-dots" id="lightboxDots"></div>
+    </footer>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
