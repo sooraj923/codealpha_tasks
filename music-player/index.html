@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session Tape — Music Player</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="player">
+
+  <header class="player-head">
+    <div class="brand">
+      <span class="brand-mark">◐</span>
+      <div class="brand-text">
+        <h1>Session Tape</h1>
+        <p>Now spinning from the collection</p>
+      </div>
+    </div>
+    <span class="mode-badge" id="modeBadge">Track 01 / 06</span>
+  </header>
+
+  <div class="deck">
+    <div class="platter" id="platter">
+      <div class="vinyl" id="vinyl">
+        <div class="vinyl-label">
+          <span id="vinylInitial">A</span>
+        </div>
+      </div>
+      <div class="tonearm" id="tonearm"></div>
+    </div>
+
+    <div class="deck-info">
+      <p class="eyebrow" id="trackCategory">Now Playing</p>
+      <h2 class="track-title" id="trackTitle">Track title</h2>
+      <p class="track-artist" id="trackArtist">Artist name</p>
+
+      <div class="progress-row">
+        <span class="time" id="currentTime">0:00</span>
+        <div class="progress-track" id="progressTrack">
+          <div class="progress-fill" id="progressFill"></div>
+          <div class="progress-handle" id="progressHandle"></div>
+        </div>
+        <span class="time" id="durationTime">0:00</span>
+      </div>
+
+      <div class="controls-row">
+        <div class="transport">
+          <button class="ctrl-btn" id="shuffleBtn" aria-label="Toggle shuffle" title="Shuffle">
+            <svg viewBox="0 0 24 24" width="17" height="17"><path d="M4 6h3.5L15 17h4.5M4 18h3.5L11 13M16 6h3.5M17 4l2.5 2L17 8M17 16l2.5 2L17 20" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="ctrl-btn" id="prevBtn" aria-label="Previous track" title="Previous">
+            <svg viewBox="0 0 24 24" width="19" height="19"><path d="M6 5v14M18 5L8 12l10 7z" fill="currentColor"/></svg>
+          </button>
+          <button class="ctrl-btn play" id="playBtn" aria-label="Play" title="Play / Pause">
+            <svg id="playIcon" viewBox="0 0 24 24" width="20" height="20"><path d="M7 5l13 7-13 7z" fill="currentColor"/></svg>
+            <svg id="pauseIcon" viewBox="0 0 24 24" width="20" height="20" hidden><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>
+          </button>
+          <button class="ctrl-btn" id="nextBtn" aria-label="Next track" title="Next">
+            <svg viewBox="0 0 24 24" width="19" height="19"><path d="M18 5v14M6 5l10 7-10 7z" fill="currentColor"/></svg>
+          </button>
+          <button class="ctrl-btn" id="repeatBtn" aria-label="Toggle repeat" title="Repeat">
+            <svg viewBox="0 0 24 24" width="17" height="17"><path d="M17 2l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <div class="volume">
+          <button class="ctrl-btn small" id="muteBtn" aria-label="Mute">
+            <svg id="volIcon" viewBox="0 0 24 24" width="16" height="16"><path d="M4 9v6h4l5 5V4L8 9H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+            <svg id="muteIcon" viewBox="0 0 24 24" width="16" height="16" hidden><path d="M4 9v6h4l5 5V4L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+          <div class="volume-track" id="volumeTrack">
+            <div class="volume-fill" id="volumeFill"></div>
+            <div class="volume-handle" id="volumeHandle"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="playlist">
+    <div class="playlist-head">
+      <p class="eyebrow">Playlist</p>
+      <label class="autoplay-toggle">
+        <input type="checkbox" id="autoplayToggle" checked>
+        <span>Autoplay next</span>
+      </label>
+    </div>
+    <ol class="playlist-list" id="playlistList"></ol>
+  </div>
+
+</div>
+
+<audio id="audio" preload="metadata"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
